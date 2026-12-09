@@ -13,6 +13,14 @@ import WiresModule from "./components/WiresModule";
 import WireSequencesModule from "./components/WireSequencesModule";
 
 function App() {
+  const focusFirstInput = id => {
+    // requestAnimationFrame in case of the browser's scroll-into-view stealing focus
+    requestAnimationFrame(() => {
+      const section = document.getElementById(id);
+      section?.querySelector('input[type="text"], textarea')?.focus();
+    });
+  };
+
   const modules = {
     sectionWires: WiresModule,
     sectionButton: ButtonModule,
@@ -34,7 +42,7 @@ function App() {
             Object.entries(modules).map(([id, component]) => {
               return (
                 <li key={`nav-${id}`}>
-                  <a href={`#${id}`}>{component.getTitle()}</a>
+                  <a href={`#${id}`} onClick={() => focusFirstInput(id)}>{component.getTitle()}</a>
                 </li>
               );
             })
